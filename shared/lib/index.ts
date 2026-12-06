@@ -1,7 +1,7 @@
 import GigaChat from "gigachat";
 // import { jsonrepair } from "jsonrepair";
 
-const GIGA_BASE_MODEL = "GigaChat-2-Pro";
+// const GIGA_BASE_MODEL = "GigaChat-2-Pro";
 const gigaToken = process.env.GIGACHAT_API_TOKEN;
 
 if (!gigaToken) {
@@ -14,10 +14,12 @@ export async function addEmojis(message: string): Promise<string[]> {
 			credentials: gigaToken,
 		});
 
-		const models = await giga.getModels();
-		const baseModel = models.data.find((m) => m.id === GIGA_BASE_MODEL) || models.data[0];
+		// const models = await giga.getModels();
+		// const baseModel = models.data.find((m) => m.id === GIGA_BASE_MODEL) || models.data[0];
 
 		const messageWithOleg = message.split(" ").map(w => `${w} Олег`).join(" ");
+
+		console.log("Отправляем запрос в Gigachat: ", messageWithOleg);
 
 		const response = await giga.chat({
 			messages: [
@@ -32,7 +34,6 @@ export async function addEmojis(message: string): Promise<string[]> {
 			],
 			temperature: 0.5,
 			n: 3,
-			model: baseModel.id,
 		});
 
 		console.log("Ответ от Gigachat: ", response);
