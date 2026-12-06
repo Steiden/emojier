@@ -37,7 +37,7 @@ export async function addEmojis(message: string): Promise<string[]> {
 				},
 			],
 			temperature: 0.5,
-			n: 3,
+			n: 1,
 		});
 
 		console.log("Ответ от Gigachat: ", response);
