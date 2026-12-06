@@ -42,7 +42,7 @@ export async function addEmojis(message: string): Promise<string[]> {
 
 		console.log("Ответ от Gigachat: ", response);
 
-		if (response.choices[0].finish_reason !== "stop") {
+		if (response.choices[0].finish_reason == "stop") {
 			console.log("Ошибка при обращении к Gigachat", response);
 			return [];
 		}

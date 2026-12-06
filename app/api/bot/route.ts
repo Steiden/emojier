@@ -7,7 +7,7 @@ import { InlineQueryResult } from "grammy/types";
 import path from "path";
 
 process.env.NODE_EXTRA_CA_CERTS = path.resolve(__dirname, "dir", "with", "certs");
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "1";
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token) {
