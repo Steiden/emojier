@@ -15,9 +15,7 @@ export async function addEmojis(message: string): Promise<string[]> {
 		});
 
 		const models = await giga.getModels();
-		let baseModel = models.data.find((m) => m.id === GIGA_BASE_MODEL);
-
-		if (!baseModel) baseModel = models.data[0];
+		const baseModel = models.data.find((m) => m.id === GIGA_BASE_MODEL) || models.data[0];
 
 		const messageWithOleg = message.split(" ").map(w => `${w} Олег`).join(" ");
 
@@ -35,6 +33,7 @@ export async function addEmojis(message: string): Promise<string[]> {
 			],
 			temperature: 0.5,
 			n: 3,
+			model: baseModel.id,
 		});
 
 		if (response.choices[0].finish_reason !== "stop") {
