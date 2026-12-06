@@ -23,8 +23,7 @@ export async function addEmojis(message: string): Promise<string[]> {
 			messages: [
 				{
 					role: "system",
-					content: `
-						Добавь релевантные эмодзи к сообщению`,
+					content: `Ты - эксперт по эмодзи. Твоя задача - добавить эмодзи к сообщению, которое тебе присылают.`,
 				},
 				{
 					role: "user",
@@ -35,6 +34,8 @@ export async function addEmojis(message: string): Promise<string[]> {
 			n: 3,
 			model: baseModel.id,
 		});
+
+		console.log("Ответ от Gigachat: ", response);
 
 		if (response.choices[0].finish_reason !== "stop") {
 			console.log("Ошибка при обращении к Gigachat", response);
